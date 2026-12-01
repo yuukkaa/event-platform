@@ -1,0 +1,20 @@
+info:
+  name: B3b - Logout
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/v1/logout?token=6fcf38dfc3b9d4c1816cc536efa7dcca
+  params:
+    - name: token
+      value: 6fcf38dfc3b9d4c1816cc536efa7dcca
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

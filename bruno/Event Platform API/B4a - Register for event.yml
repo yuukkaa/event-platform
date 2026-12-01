@@ -1,0 +1,27 @@
+info:
+  name: B4a - Register for event
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/v1/organizers/demo1/events/wsc-2019/registration?token=6fcf38dfc3b9d4c1816cc536efa7dcca
+  params:
+    - name: token
+      value: 6fcf38dfc3b9d4c1816cc536efa7dcca
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_id": 1,
+        "session_ids": []
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

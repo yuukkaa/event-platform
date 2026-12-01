@@ -1,0 +1,23 @@
+info:
+  name: B3a - Login
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/v1/login
+  body:
+    type: json
+    data: |-
+      {
+        "lastname": "Yakovich",
+        "registration_code": "35DGZX"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
