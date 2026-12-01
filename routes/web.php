@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('login'));
@@ -18,4 +19,7 @@ Route::middleware(['auth', 'prevent.back'])->group(function () {
     Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit');
     Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update');
+
+    Route::get('/events/{event}/tickets/create', [TicketController::class, 'create'])->name('tickets.create');
+    Route::post('/events/{event}/tickets', [TicketController::class, 'store'])->name('tickets.store');
 });

@@ -41,7 +41,7 @@
             <h2 class="h4">Tickets</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new ticket</a>
+                    <a href="{{ route('tickets.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new ticket</a>
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
                     <div class="card-body">
                         <h5 class="card-title">{{ $ticket->name }}</h5>
                         <p class="card-text">{{ number_format((float) $ticket->cost, 0, '.', '') }}.-</p>
-                        <p class="card-text">{{ $ticket->validity_description ?? '&nbsp;' }}</p>
+                        <p class="card-text">{!! $ticket->validity_description ? e($ticket->validity_description) : '&nbsp;' !!}</p>
                     </div>
                 </div>
             </div>
