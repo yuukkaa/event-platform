@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\TicketController;
@@ -28,4 +29,7 @@ Route::middleware(['auth', 'prevent.back'])->group(function () {
     Route::post('/events/{event}/sessions', [SessionController::class, 'store'])->name('sessions.store');
     Route::get('/events/{event}/sessions/{session}/edit', [SessionController::class, 'edit'])->name('sessions.edit');
     Route::put('/events/{event}/sessions/{session}', [SessionController::class, 'update'])->name('sessions.update');
+
+    Route::get('/events/{event}/channels/create', [ChannelController::class, 'create'])->name('channels.create');
+    Route::post('/events/{event}/channels', [ChannelController::class, 'store'])->name('channels.store');
 });
