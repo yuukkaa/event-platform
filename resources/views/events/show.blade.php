@@ -140,7 +140,7 @@
             <h2 class="h4">Rooms</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new room</a>
+                    <a href="{{ route('rooms.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new room</a>
                 </div>
             </div>
         </div>
