@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\TicketController;
@@ -36,4 +37,6 @@ Route::middleware(['auth', 'prevent.back'])->group(function () {
 
     Route::get('/events/{event}/rooms/create', [RoomController::class, 'create'])->name('rooms.create');
     Route::post('/events/{event}/rooms', [RoomController::class, 'store'])->name('rooms.store');
+
+    Route::get('/events/{event}/reports/capacity', [ReportController::class, 'capacity'])->name('reports.capacity');
 });
